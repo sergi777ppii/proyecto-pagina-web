@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11110f">
+<title>BLACK & GOLD | Barbería</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+ --bg:#11110f;
+ --panel:#1b1b18;
+ --gold:#c9a45c;
+ --cream:#f3eee4;
+ --muted:#aaa69d;
+ --line:#34332e;
+}
+
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+ margin:0;
+ background:var(--bg);
+ color:var(--cream);
+ font-family:'DM Sans',sans-serif;
+}
+a { color:inherit;text-decoration:none; }
+.wrap { width:min(1120px,90%);margin:auto; }
+
+header {
+ height:78px;
+ border-bottom:1px solid #ffffff15;
+ display:flex;
+ align-items:center;
+ position:absolute;
+ top:0;
+ width:100%;
+ z-index:5;
+ background:#11110fc9;
+ backdrop-filter:blur(10px);
+}
+.nav {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.brand {
+ font-weight:700;
+ letter-spacing:3px;
+ font-size:17px;
+}
+.brand span { color:var(--gold); }
+.navlinks {
+ display:flex;
+ gap:30px;
+ color:#d0ccc3;
+ font-size:13px;
+}
+.navlinks a:hover { color:var(--gold); }
+.navbtn {
+ border:1px solid var(--gold);
+ padding:11px 18px;
+ color:var(--gold);
+ font-size:12px;
+ letter-spacing:1px;
+ text-transform:uppercase;
+}
+
+.hero {
+ min-height:690px;
+ display:flex;
+ align-items:center;
+ padding:130px 0 80px;
+ background:
+ linear-gradient(90deg,#11110ff5 0%,#11110fc9 48%,#11110f55 100%),
+ url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1900&q=85') center/cover;
+}
+.hero-content { max-width:650px; }
+.eyebrow {
+ color:var(--gold);
+ letter-spacing:4px;
+ text-transform:uppercase;
+ font-size:11px;
+ font-weight:700;
+}
+.hero h1 {
+ font:800 clamp(48px,7vw,86px)/1.02 'Playfair Display',serif;
+ margin:22px 0;
+}
+.hero h1 em {
+ color:var(--gold);
+ font-style:normal;
+}
+.hero p {
+ color:#c4c0b8;
+ max-width:470px;
+ line-height:1.8;
+ font-size:15px;
+}
+.goldbtn {
+ display:inline-block;
+ background:var(--gold);
+ color:#171510;
+ padding:15px 25px;
+ font-weight:700;
+ letter-spacing:1px;
+ text-transform:uppercase;
+ font-size:12px;
+ border:0;
+ cursor:pointer;
+ transition:.2s;
+}
+.goldbtn:hover {
+ background:#e0bd79;
+ transform:translateY(-2px);
+}
+.hero .goldbtn { margin-top:22px; }
+
+.section { padding:90px 0; }
+.section-head {
+ text-align:center;
+ margin-bottom:45px;
+}
+.section-head h2 {
+ font:700 clamp(32px,4vw,48px) 'Playfair Display',serif;
+ margin:12px 0;
+}
+.section-head p {
+ color:var(--muted);
+ font-size:14px;
+}
+.services {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+.service {
+ background:var(--panel);
+ border:1px solid var(--line);
+ padding:30px 25px;
+}
+.service .num {
+ color:var(--gold);
+ font-size:11px;
+ letter-spacing:2px;
+}
+.service h3 {
+ font:600 23px 'Playfair Display',serif;
+ margin:18px 0 9px;
+}
+.service p {
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.7;
+ min-height:44px;
+}
+.price {
+ color:var(--gold);
+ font-size:21px;
+ font-weight:700;
+ margin-top:22px;
+}
+
+.booking {
+ background:#181815;
+ padding:90px 0;
+}
+.booking-grid {
+ display:grid;
+ grid-template-columns:.8fr 1.2fr;
+ gap:60px;
+ align-items:start;
+}
+.booking-copy h2 {
+ font:700 clamp(36px,4vw,52px)/1.1 'Playfair Display',serif;
+ margin:14px 0 20px;
+}
+.booking-copy p {
+ color:var(--muted);
+ line-height:1.8;
+ font-size:14px;
+}
+.info {
+ margin-top:32px;
+ border-top:1px solid var(--line);
+ padding-top:20px;
+ color:#d6d1c7;
+ font-size:13px;
+ line-height:2;
+}
+.formbox {
+ background:var(--panel);
+ border:1px solid var(--line);
+ padding:32px;
+}
+.formbox h3 {
+ font:600 25px 'Playfair Display',serif;
+ margin:0 0 25px;
+}
+.fields {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+}
+.field {
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+}
+.field.full { grid-column:1/-1; }
+label {
+ font-size:11px;
+ color:#d5d0c6;
+ letter-spacing:1px;
+ text-transform:uppercase;
+}
+input,select,textarea {
+ width:100%;
+ background:#121210;
+ border:1px solid #3a3933;
+ color:var(--cream);
+ padding:13px 12px;
+ font:14px 'DM Sans',sans-serif;
+ border-radius:0;
+ outline:none;
+}
+input:focus,select:focus,textarea:focus {
+ border-color:var(--gold);
+}
+select option { background:#181815; }
+.slots {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+}
+.slot {
+ padding:10px 4px;
+ background:#121210;
+ border:1px solid #3a3933;
+ color:#ddd;
+ font-size:12px;
+ cursor:pointer;
+}
+.slot:hover,.slot.active {
+ background:var(--gold);
+ color:#15140f;
+ border-color:var(--gold);
+}
+.slot:disabled {
+ opacity:.3;
+ cursor:not-allowed;
+ text-decoration:line-through;
+}
+.hint {
+ font-size:11px;
+ color:var(--muted);
+ margin:0;
+}
+.submit {
+ width:100%;
+ margin-top:22px;
+}
+.fineprint {
+ font-size:11px;
+ color:var(--muted);
+ line-height:1.6;
+ margin-top:14px;
+}
+
+footer {
+ padding:28px 0;
+ border-top:1px solid var(--line);
+ color:#8f8b82;
+ font-size:12px;
+}
+.foot {
+ display:flex;
+ justify-content:space-between;
+ gap:20px;
+ flex-wrap:wrap;
+}
+
+.modal {
+ position:fixed;
+ inset:0;
+ background:#000b;
+ display:none;
+ place-items:center;
+ padding:20px;
+ z-index:20;
+}
+.modal.show { display:grid; }
+.modal-card {
+ max-width:460px;
+ width:100%;
+ background:#1b1b18;
+ border:1px solid var(--gold);
+ padding:35px;
+ text-align:center;
+}
+.check {
+ width:52px;
+ height:52px;
+ border-radius:50%;
+ background:var(--gold);
+ color:#171510;
+ display:grid;
+ place-items:center;
+ font-size:26px;
+ margin:0 auto 18px;
+}
+.modal-card h3 {
+ font:700 29px 'Playfair Display',serif;
+ margin:8px;
+}
+.modal-card p {
+ color:#c5c0b6;
+ line-height:1.7;
+ font-size:14px;
+}
+.modal-card .goldbtn { margin-top:12px; }
+
+@media(max-width:760px) {
+ .navlinks { display:none; }
+ .hero { min-height:620px; }
+ .services { grid-template-columns:1fr; }
+ .booking-grid {
+  grid-template-columns:1fr;
+  gap:35px;
+ }
+ .fields { grid-template-columns:1fr; }
+ .field.full { grid-column:auto; }
+ .formbox { padding:23px; }
+ .slots { grid-template-columns:repeat(3,1fr); }
+ .section,.booking { padding:68px 0; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#">BLACK <span>&</span> GOLD</a>
+
+  <nav class="navlinks">
+   <a href="#servicios">Servicios</a>
+   <a href="#nosotros">La barbería</a>
+   <a href="#reserva">Reservar cita</a>
+  </nav>
+
+  <a class="navbtn" href="#reserva">Pedir cita</a>
+ </div>
+</header>
+
+<main>
+
+<section class="hero">
+ <div class="wrap">
+  <div class="hero-content">
+   <div class="eyebrow">Barbería clásica · Estilo contemporáneo</div>
+
+   <h1>Tu estilo.<br><em>Nuestras manos.</em></h1>
+
+   <p>
+    Mucho más que un corte. Un espacio para cuidar
+    los detalles, desconectar y salir con tu mejor versión.
+   </p>
+
+   <a class="goldbtn" href="#reserva">Reserva tu cita</a>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="servicios">
+ <div class="wrap">
+
+  <div class="section-head">
+   <div class="eyebrow">Qué hacemos</div>
+   <h2>Servicios & tarifas</h2>
+   <p>Un buen estilo empieza con un buen servicio.</p>
+  </div>
+
+  <div class="services">
+
+   <article class="service">
+    <div class="num">01 / CORTE</div>
+    <h3>Corte de pelo</h3>
+    <p>
+     Corte personalizado, degradado o clásico.
+     Acabado preciso y asesoramiento.
+    </p>
+    <div class="price">18 €</div>
+   </article>
+
+   <article class="service">
+    <div class="num">02 / BARBA</div>
+    <h3>Arreglo de barba</h3>
+    <p>
+     Perfilado, recorte y cuidado con toalla
+     caliente para un acabado impecable.
+    </p>
+    <div class="price">12 €</div>
+   </article>
+
+   <article class="service">
+    <div class="num">03 / COMPLETO</div>
+    <h3>Corte + barba</h3>
+    <p>
+     La experiencia completa para renovar
+     tu look de pies a cabeza.
+    </p>
+    <div class="price">27 €</div>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<section class="booking" id="reserva">
+ <div class="wrap booking-grid">
+
+  <div class="booking-copy" id="nosotros">
+   <div class="eyebrow">Tu momento</div>
+
+   <h2>Reserva tu<br>próxima visita.</h2>
+
+   <p>
+    Elige el servicio, encuentra el horario que mejor
+    te venga y déjanos el resto. Te esperamos en la barbería.
+   </p>
+
+   <div class="info">
+    ⌖ &nbsp; Calle Mayor, 25 · Tu ciudad<br>
+    ◷ &nbsp; Martes a sábado · 10:00–20:00<br>
+    ☎ &nbsp; 600 123 456
+   </div>
+  </div>
+
+  <div class="formbox">
+   <h3>Solicita tu cita</h3>
+
+   <form id="bookingForm">
+
+    <div class="fields">
+
+     <div class="field">
+      <label for="name">Nombre completo</label>
+      <input id="name" name="name"
+       placeholder="Tu nombre" required>
+     </div>
+
+     <div class="field">
+      <label for="phone">Teléfono</label>
+      <input id="phone" name="phone"
+       type="tel" placeholder="600 000 000" required>
+     </div>
+
+     <div class="field">
+      <label for="service">Servicio</label>
+      <select id="service" name="service" required>
+       <option value="">Selecciona un servicio</option>
+       <option value="Corte de pelo — 18 €">Corte de pelo — 18 €</option>
+       <option value="Arreglo de barba — 12 €">Arreglo de barba — 12 €</option>
+       <option value="Corte + barba — 27 €">Corte + barba — 27 €</option>
+      </select>
+     </div>
+
+     <div class="field">
+      <label for="barber">Barbero</label>
+      <select id="barber" name="barber">
+       <option>El primero disponible</option>
+       <option>Álex</option>
+       <option>David</option>
+       <option>Marcos</option>
+      </select>
+     </div>
+
+     <div class="field">
+      <label for="date">Fecha</label>
+      <input id="date" name="date" type="date" required>
+     </div>
+
+     <div class="field">
+      <label>Hora disponible</label>
+      <p class="hint" id="slotHint">
+       Selecciona primero una fecha.
+      </p>
+
+      <div class="slots field full" id="slots"></div>
+
+      <input type="hidden" id="time" required>
+     </div>
+
+     <div class="field full">
+      <label for="notes">Notas (opcional)</label>
+      <textarea id="notes" name="notes" rows="2"
+       placeholder="¿Alguna preferencia o detalle que debamos saber?"></textarea>
+     </div>
+
+    </div>
+
+    <button class="goldbtn submit" type="submit">
+     Confirmar solicitud
+    </button>
+
+    <p class="fineprint">
+     * Esta demo confirma la solicitud en esta página,
+     pero no envía la reserva a la barbería. Conecta el
+     formulario a WhatsApp, correo o un sistema de reservas
+     para recibir citas reales.
+    </p>
+
+   </form>
+  </div>
+
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap foot">
+  <span class="brand">BLACK <span>&</span> GOLD</span>
+  <span>© 2026 Black & Gold Barbería. Todos los derechos reservados.</span>
+  <span>Hecho para cuidar tu estilo.</span>
+ </div>
+</footer>
+
+<div class="modal" id="success">
+ <div class="modal-card">
+  <div class="check">✓</div>
+  <div class="eyebrow">Solicitud preparada</div>
+  <h3>¡Gracias por reservar!</h3>
+  <p id="confirmation"></p>
+  <p>
+   Recuerda: esta es una demostración y la cita todavía
+   no se ha enviado al establecimiento.
+  </p>
+  <button class="goldbtn" id="closeModal">Entendido</button>
+ </div>
+</div>
+
+<script>
+const dateInput = document.getElementById('date');
+const slots = document.getElementById('slots');
+const timeInput = document.getElementById('time');
+const hint = document.getElementById('slotHint');
+
+const times = [
+ '10:00','10:45','11:30','12:15',
+ '13:00','15:00','15:45','16:30',
+ '17:15','18:00','18:45','19:30'
+];
+
+const today = new Date();
+today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+
+dateInput.min = today.toISOString().split('T')[0];
+
+dateInput.addEventListener('change', () => {
+
+ slots.innerHTML = '';
+ timeInput.value = '';
+
+ const chosen = new Date(dateInput.value + 'T12:00:00');
+
+ if (!dateInput.value) return;
+
+ if (chosen.getDay() === 0 || chosen.getDay() === 1) {
+  hint.textContent = 'Cerrado los domingos y lunes.';
+  return;
+ }
+
+ hint.textContent = 'Selecciona la hora que prefieras.';
+
+ times.forEach(t => {
+
+  const button = document.createElement('button');
+
+  button.type = 'button';
+  button.className = 'slot';
+  button.textContent = t;
+
+  button.addEventListener('click', () => {
+
+   document.querySelectorAll('.slot').forEach(x => {
+    x.classList.remove('active');
+   });
+
+   button.classList.add('active');
+   timeInput.value = t;
+
+  });
+
+  slots.appendChild(button);
+
+ });
+
+});
+
+document.getElementById('bookingForm').addEventListener('submit', e => {
+
+ e.preventDefault();
+
+ if (!timeInput.value) {
+  hint.textContent = 'Por favor, selecciona una hora.';
+  return;
+ }
+
+ const data = new FormData(e.target);
+
+ const date = new Date(
+  data.get('date') + 'T12:00:00'
+ ).toLocaleDateString('es-ES', {
+  weekday:'long',
+  day:'numeric',
+  month:'long',
+  year:'numeric'
+ });
+
+ document.getElementById('confirmation').textContent =
+  `${data.get('name')}, has elegido ${data.get('service')} para el ${date} a las ${timeInput.value}, con ${data.get('barber')}. Teléfono: ${data.get('phone')}.`;
+
+ document.getElementById('success').classList.add('show');
+
+});
+
+document.getElementById('closeModal').addEventListener('click', () => {
+ document.getElementById('success').classList.remove('show');
+});
+
+document.getElementById('success').addEventListener('click', e => {
+ if (e.target.id === 'success') {
+  e.currentTarget.classList.remove('show');
+ }
+});
+</script>
+
+</body>
+</html>
